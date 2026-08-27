@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מימון לבית | מחזור משכנתא</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Suez+One&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #1c7a4d;
+      --green-dark:  #0d3b26;
+      --green-deep:  #0a2e1d;
+      --green-light: #e7f5ec;
+      --black:       #12130f;
+      --white:       #ffffff;
+      --gray-text:   #4b524c;
+      --border:      #dfe4e0;
+    }
+
+    body {
+      font-family: 'Rubik', Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% -10%, rgba(28,122,77,0.24), transparent 42%),
+        radial-gradient(circle at 105% 115%, rgba(18,19,15,0.12), transparent 42%),
+        repeating-linear-gradient(135deg, rgba(28,122,77,0.035) 0px, rgba(28,122,77,0.035) 2px, transparent 2px, transparent 14px),
+        #e8f5ee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .form-card {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      background: var(--white);
+      border: 2px solid var(--green);
+      border-radius: 16px;
+      padding: 34px 44px 36px;
+      box-shadow: 0 18px 44px rgba(10, 30, 20, 0.10), 0 2px 8px rgba(10, 30, 20, 0.06);
+    }
+
+    .logo-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    .logo-row img {
+      width: 205px;
+      height: auto;
+      display: block;
+    }
+
+    .form-title {
+      text-align: center;
+      font-family: 'Suez One', 'Rubik', serif;
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: .3px;
+      color: var(--black);
+      padding-bottom: 16px;
+      margin-bottom: 26px;
+    }
+
+    .fg { margin-bottom: 17px; }
+    .fl {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .fl .req { color: var(--green); margin-left: 3px; }
+
+    .fi {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 14px;
+      direction: rtl;
+      outline: none;
+      background: #fbfcfb;
+      color: var(--black);
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .fi:focus {
+      border-color: var(--green);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(28,122,77,0.14);
+    }
+
+    select.fi {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231c7a4d' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 14px center;
+      padding-left: 34px;
+    }
+
+    #bankExtra {
+      background: var(--green-light);
+      border: 1px solid #c9e3d3;
+      border-radius: 12px;
+      padding: 18px 18px 16px;
+      margin-top: 2px;
+    }
+
+    .info-box {
+      background: #fff;
+      border: 2px solid var(--green);
+      border-radius: 8px;
+      padding: 15px 17px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(13, 59, 38, 0.06);
+    }
+    .info-box .arrow { display: inline-block; margin: 0 2px; font-weight: 600; color: var(--black); }
+    .info-box-caption { font-size: 12px; font-weight: 700; color: var(--black); margin: 12px 0 8px; }
+    .info-box-thumbs { display: flex; gap: 10px; }
+    .info-thumb {
+      flex: 1; height: 110px; border-radius: 6px;
+      overflow: hidden; border: 1px solid #c7e2d2;
+      cursor: pointer;
+      transition: box-shadow .15s;
+    }
+    .info-thumb:hover { box-shadow: 0 0 0 2px var(--green); }
+    .info-thumb.thumb-small { flex: 0 0 45%; }
+    .info-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .dropzone {
+      background: #fff;
+      border: 1.5px dashed #9aa39c;
+      border-radius: 10px;
+      padding: 26px 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray-text);
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .dropzone.dragover { border-color: var(--green); background: var(--green-light); }
+    .dropzone.has-file { border-style: solid; border-color: var(--green); background: var(--green-light); color: var(--green-dark); font-weight: 600; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #fff;
+      font-family: 'Rubik', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(13, 59, 38, 0.28);
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-submit:hover { background: linear-gradient(135deg, var(--green-dark) 0%, var(--black) 100%); transform: translateY(-1px); box-shadow: 0 10px 22px rgba(13, 59, 38, 0.32); }
+    .btn-submit:disabled { opacity: .65; cursor: default; transform: none; }
+
+    .form-success { display: none; text-align: center; padding: 20px 0; }
+    .form-success .check {
+      width: 58px; height: 58px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 50%; font-size: 26px; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 18px rgba(13, 59, 38, 0.25);
+    }
+    .form-success h3 { font-family: 'Suez One', serif; font-weight: 400; font-size: 19px; margin-bottom: 6px; color: var(--black); }
+    .form-success p { color: var(--gray-text); font-size: 14px; }
+
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(10, 15, 12, 0.85);
+      align-items: center; justify-content: center;
+      padding: 30px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    .lightbox-close {
+      position: absolute; top: 20px; left: 30px;
+      color: #fff; font-size: 32px; line-height: 1;
+      cursor: pointer; user-select: none;
+    }
+
+    @media (max-width: 480px) {
+      .form-card { padding: 30px 22px 26px; }
+      .form-title { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-card">
+    <div id="formContent">
+      <div class="logo-row">
+        <img src="logo-cropped.png" alt="מימון לבית">
+      </div>
+      <div class="form-title">מחזור משכנתא</div>
+
+      <form id="leadForm" onsubmit="submitForm(event)">
+        <div class="fg">
+          <label class="fl"><span class="req">*</span>שם פרטי</label>
+          <input class="fi" type="text" id="firstName" required>
+        </div>
+        <div class="fg">
+          <label class="fl"><span class="req">*</span>שם משפחה</label>
+          <input class="fi" type="text" id="lastName" required>
+        </div>
+        <div class="fg">
+          <label class="fl"><span class="req">*</span>טלפון נייד</label>
+          <input class="fi" type="tel" id="phone" required>
+        </div>
+        <div class="fg">
+          <label class="fl"><span class="req">*</span>כתובת מייל</label>
+          <input class="fi" type="email" id="email" required>
+        </div>
+        <div class="fg">
+          <label class="fl"><span class="req">*</span>הבנק בו מתנהלת המשכנתא</label>
+          <select class="fi" id="bank" required onchange="handleBankChange()">
+            <option value="" selected disabled></option>
+            <option>הפועלים</option>
+            <option>דיסקונט</option>
+            <option>לאומי</option>
+            <option>מרכנתיל</option>
+            <option>מזרחי טפחות</option>
+            <option>הבינלאומי</option>
+            <option>ירושלים</option>
+          </select>
+        </div>
+
+        <div class="fg" id="bankExtra" style="display:none">
+          <div class="info-box" id="leumiInfo" style="display:none">
+            <p>את דוח "אישור יתרות לסילוק" בבנק לאומי ניתן להזמין דרך האזור האישי באתר האינטרנט של לאומי. היכנסו לפריט "הלוואות ומשכנתאות", בחרו ב"הזמנת מסמכי משכנתאות" והזמינו את המסמך המבוקש. המסמכים יתקבלו ביום המחרת בתא הדואר באתר האישי ללא עלות. לחלופין, ניתן להזמין את הדוח דרך המוקד הטלפוני במספר 6062*.</p>
+            <div class="info-box-caption">צילומי מסך להמחשה</div>
+            <div class="info-box-thumbs">
+              <div class="info-thumb" onclick="openLightbox('leumi1.png')"><img src="leumi1.png" alt="צילום מסך להמחשה 1"></div>
+              <div class="info-thumb" onclick="openLightbox('leumi2.png')"><img src="leumi2.png" alt="צילום מסך להמחשה 2"></div>
+            </div>
+          </div>
+
+          <div class="info-box" id="mizrahiInfo" style="display:none">
+            <p>אם אתם בעלי חשבון עו"ש בבנק מזרחי טפחות, תוכלו למצוא את מידע המשכנתא בלשונית "הלוואות ומשכנתאות" באתר הפעולות או בלשונית "משכנתאות" באפליקציה. אם ברשותכם רק משכנתא בבנק, היכנסו לקישור "כניסה ללקוחות טפחות" באתר או באפליקציה, לאחר הזנת פרטי זיהוי, תקבלו קוד כניסה חד פעמי לנייד. לחלופין, ניתן לפנות למרכז המשכנתאות בטלפון 8860* שלוחה 4 ואז 3.</p>
+            <div class="info-box-caption">צילומי מסך להמחשה</div>
+            <div class="info-box-thumbs">
+              <div class="info-thumb" onclick="openLightbox('mizrahi1.png')"><img src="mizrahi1.png" alt="צילום מסך להמחשה 1"></div>
+              <div class="info-thumb" onclick="openLightbox('mizrahi2.png')"><img src="mizrahi2.png" alt="צילום מסך להמחשה 2"></div>
+            </div>
+          </div>
+
+          <div class="info-box" id="hapoalimInfo" style="display:none">
+            <p>כדי להפיק את דוח היתרות בבנק הפועלים, היכנסו לחשבונכם האישי באתר <span dir="ltr" class="arrow">←</span> נווטו ל"משכנתאות" <span dir="ltr" class="arrow">←</span> "פירוט עבור הלוואות ומשכנתאות" <span dir="ltr" class="arrow">←</span> "פעולות במשכנתא/הפקת דוחות". שם תוכלו לבחור באפשרות "דוח פרטי משכנתאות", ולאחר אישור תקבלו את הדוח מיד כקובץ PDF הניתן להדפסה או שמירה. הזמנת המסמכים הינה ללא עלות, וניתן גם להזמין את הדוח דרך המוקד הטלפוני במספר 2401*.</p>
+            <div class="info-box-caption">צילומי מסך להמחשה</div>
+            <div class="info-box-thumbs">
+              <div class="info-thumb" onclick="openLightbox('hapoalim1.png')"><img src="hapoalim1.png" alt="צילום מסך להמחשה 1"></div>
+              <div class="info-thumb" onclick="openLightbox('hapoalim2.png')"><img src="hapoalim2.png" alt="צילום מסך להמחשה 2"></div>
+            </div>
+          </div>
+
+          <div class="info-box" id="discountInfo" style="display:none">
+            <p>כדי להפיק את דוח היתרות בבנק דיסקונט, היכנסו לחשבונכם דרך אתר הבנק. בתפריט הראשי, בחרו ב"משכנתאות", ובדף הראשי יופיע לחצן "פירוט המשכנתא המלא כולל יתרה לסילוק (תדפיס)". לחיצה עליו תאפשר לכם לקבל את הדוח מיד כקובץ PDF להדפסה או שמירה. שימו לב, גם למי שיש משכנתא בלבד בבנק דיסקונט, נפתח לו חשבון שדרכו ניתן להפיק את הדוח. ניתן לפנות לכל בנקאי בדיסקונט על מנת להפיק שם משתמש וסיסמה. לחלופין, ניתן להזמין את הדוח דרך המוקד הטלפוני במספר 2009*.</p>
+            <div class="info-box-caption">צילומי מסך להמחשה</div>
+            <div class="info-box-thumbs">
+              <div class="info-thumb thumb-small" onclick="openLightbox('discount.png')"><img src="discount.png" alt="צילום מסך להמחשה"></div>
+            </div>
+          </div>
+
+          <div class="info-box" id="jerusalemInfo" style="display:none">
+            <p>את דוח היתרות בבנק ירושלים ניתן להזמין באמצעות המוקד הטלפוני במספר 076-8095115.</p>
+          </div>
+
+          <div class="info-box" id="mercantileInfo" style="display:none">
+            <p>כדי להפיק את דוח היתרות בבנק מרכנתיל, היכנסו לחשבונכם דרך אתר הבנק. בתפריט הראשי, בחרו ב"משכנתאות", ובדף הראשי יופיע לחצן "פירוט המשכנתא המלא כולל יתרה לסילוק (תדפיס)". לחיצה עליו תאפשר לכם לקבל את הדוח מיד כקובץ PDF להדפסה או שמירה. שימו לב, גם למי שיש משכנתא בלבד בבנק מרכנתיל, נפתח לו חשבון שדרכו ניתן להפיק את הדוח. ניתן לפנות לכל בנקאי במרכנתיל על מנת להפיק שם משתמש וסיסמה. לחלופין, ניתן להזמין את הדוח דרך המוקד הטלפוני במספר 3477*.</p>
+          </div>
+
+          <div class="info-box" id="beinleumiInfo" style="display:none">
+            <p>את דוח היתרות עבור הבנק הבינלאומי, בנק אוצר החייל, בנק פאגי ובנק מסד ניתן להזמין דרך המוקד הטלפוני בלבד. חייגו 3533*.</p>
+          </div>
+
+          <label class="fl">העלאת דוח יתרות</label>
+          <div class="dropzone" id="dropzone">
+            <span id="dropzoneText">גררו ושחררו דוח יתרות כאן או לחצו לבחירה</span>
+            <input type="file" id="balanceFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">שליחה</button>
+      </form>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="check">✓</div>
+      <h3>הפרטים נשלחו בהצלחה</h3>
+      <p>ניצור עמך קשר בהקדם.</p>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">×</span>
+    <img id="lightboxImg" src="" alt="תצוגה מוגדלת">
+  </div>
+
+<script>
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+</script>
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZe3t8gORRM12QRhWZrPR6-GJxTIHv51cJ-Z2hZg3FZsOKzuWFNkaQUQCupFLvMuLM/exec';
+
+
+
+
+  function handleBankChange() {
+    const val        = document.getElementById('bank').value;
+    const isLeumi    = val === 'לאומי';
+    const isMizrahi  = val === 'מזרחי טפחות';
+    const isHapoalim = val === 'הפועלים';
+    const isDiscount = val === 'דיסקונט';
+    const isJerusalem  = val === 'ירושלים';
+    const isMercantile = val === 'מרכנתיל';
+    const isBeinleumi  = val === 'הבינלאומי';
+    const showExtra  = isLeumi || isMizrahi || isHapoalim || isDiscount || isJerusalem || isMercantile || isBeinleumi;
+
+    document.getElementById('bankExtra').style.display      = showExtra    ? 'block' : 'none';
+    document.getElementById('leumiInfo').style.display      = isLeumi      ? 'block' : 'none';
+    document.getElementById('mizrahiInfo').style.display    = isMizrahi    ? 'block' : 'none';
+    document.getElementById('hapoalimInfo').style.display   = isHapoalim   ? 'block' : 'none';
+    document.getElementById('discountInfo').style.display   = isDiscount   ? 'block' : 'none';
+    document.getElementById('jerusalemInfo').style.display  = isJerusalem  ? 'block' : 'none';
+    document.getElementById('mercantileInfo').style.display = isMercantile ? 'block' : 'none';
+    document.getElementById('beinleumiInfo').style.display  = isBeinleumi  ? 'block' : 'none';
+  }
+
+  const dropzone     = document.getElementById('dropzone');
+  const balanceFile  = document.getElementById('balanceFile');
+  const dropzoneText = document.getElementById('dropzoneText');
+
+  dropzone.addEventListener('click', () => balanceFile.click());
+  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) {
+      balanceFile.files = e.dataTransfer.files;
+      showSelectedFile();
+    }
+  });
+  balanceFile.addEventListener('change', showSelectedFile);
+
+  function showSelectedFile() {
+    if (balanceFile.files[0]) {
+      dropzoneText.textContent = balanceFile.files[0].name;
+      dropzone.classList.add('has-file');
+    }
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload  = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'שולח...';
+
+    const file = balanceFile.files[0];
+
+    const payload = {
+      firstName:   document.getElementById('firstName').value.trim(),
+      lastName:    document.getElementById('lastName').value.trim(),
+      phone:       document.getElementById('phone').value.trim(),
+      email:       document.getElementById('email').value.trim(),
+      bank:        document.getElementById('bank').value,
+      fileName:    file ? file.name : '',
+      fileMime:    file ? file.type : '',
+      fileBase64:  file ? await fileToBase64(file) : '',
+      source:      'mimun-labait-form',
+      submittedAt: new Date().toISOString(),
+    };
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode:   'no-cors',
+        body:   JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.error(err);
+    }
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display  = 'block';
+  }
+</script>
+</body>
+</html>
